@@ -53,3 +53,13 @@ Certify all three disclosures (no selling, no unrelated use, no creditworthiness
 ## Distribution
 
 Visibility: Public (or Unlisted for a soft launch). Regions: all.
+
+## Publish checklist
+
+1. Smoke test: reload the unpacked extension, open a LeetCode problem, click **Reset & start fresh** on one you don't mind resetting, and check the toolbar icon is in color.
+2. Push the repo to GitHub (public) so `PRIVACY.md` has a URL.
+3. Register at https://chrome.google.com/webstore/devconsole (one-time $5 fee).
+4. Run `./package.sh` and upload `dist/leetcurtain-<version>.zip` as a new item.
+5. Store listing tab: paste the text above, upload the screenshot and promo tile.
+6. Privacy tab: single purpose, permission justification, remote code = No, data usage = none, privacy policy URL.
+7. Submit for review. For later updates, bump `version` in `manifest.json` before packaging.
