@@ -1,0 +1,55 @@
+# Chrome Web Store listing: LeetCurtain
+
+Copy-paste text for the Developer Dashboard.
+
+## Store listing
+
+**Name:** LeetCurtain
+
+**Summary** (max 132 chars, from manifest):
+Hides your previously submitted code on LeetCode problems so you can practice recalling the solution from scratch.
+
+**Category:** Education (alternative: Productivity)
+
+**Language:** English
+
+**Description:**
+
+Solved it before? Prove you can still solve it.
+
+When you revisit a LeetCode problem, the editor is already full of your old accepted solution, so "practice" turns into rereading. LeetCurtain covers the code editor the moment the page loads and gives you two choices:
+
+• Reset & start fresh: loads LeetCode's starter code for your language, so you write the solution again from memory. Your old code never appears on screen (Cmd/Ctrl+Z brings it back).
+• Show my previous code: lifts the curtain when you want to compare.
+
+Built for spaced-repetition and interview prep: revisit problems, recall them cold, and find out what you really remember.
+
+Private by design: no account, no tracking, no servers. LeetCurtain only runs on LeetCode problem pages.
+
+LeetCurtain is not affiliated with or endorsed by LeetCode.
+
+**Graphics:**
+- Icon: `icons/icon128.png` (inside the zip)
+- Screenshot (1280×800): `store/screenshot-1280x800.png`
+- Small promo tile (440×280): `store/promo-440x280.png`
+
+## Privacy tab
+
+**Single purpose:**
+Hide the user's previously written code on LeetCode problem pages so they can practice writing the solution from memory.
+
+**Permission justification:**
+- Host access (content scripts on `https://leetcode.com/problems/*` and `https://leetcode.cn/problems/*`): needed to cover the code editor on LeetCode problem pages and, on request, replace its contents with LeetCode's starter code. The extension runs on no other site.
+- No other permissions are requested.
+
+**Remote code:** No, I am not using remote code. All JavaScript ships in the package. (The extension fetches problem starter code text from LeetCode's API; that is data, never executed.)
+
+**Data usage:** Check none of the data types. LeetCurtain does not collect or transmit user data.
+Certify all three disclosures (no selling, no unrelated use, no creditworthiness use).
+
+**Privacy policy URL:** link to `PRIVACY.md` once the repo is public, e.g.
+`https://github.com/<user>/leetcurtain/blob/main/PRIVACY.md`
+
+## Distribution
+
+Visibility: Public (or Unlisted for a soft launch). Regions: all.
