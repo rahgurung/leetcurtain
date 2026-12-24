@@ -32,6 +32,8 @@ LeetCurtain is not affiliated with or endorsed by LeetCode.
 - Icon: `icons/icon128.png` (inside the zip)
 - Screenshot (1280×800): `store/screenshot-1280x800.png`
 - Small promo tile (440×280): `store/promo-440x280.png`
+- Marquee promo tile (1400×560, optional): `store/marquee-1400x560.png`
+- Promo video: optional, skipped
 
 ## Privacy tab
 
