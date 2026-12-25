@@ -17,6 +17,12 @@
 
 When you revisit a LeetCode problem, the editor is already filled with your last accepted solution, so practice turns into rereading. LeetCurtain covers the code editor as soon as the page loads, so you can find out what you actually remember.
 
+## Why not just use LeetCode's reset button?
+
+LeetCode lets you reset the editor to its starter code, but only after the problem has opened with your old solution already showing. By the time you reach for ↺, you've seen it out of the corner of your eye: how long it is, whether it's a short loop or two screens of DP, maybe a variable name or the key line. That's enough of a hint to spoil a real recall attempt.
+
+LeetCurtain hides the code from the moment the page starts loading. When you reset, it swaps in the starter code behind the curtain, so your old solution is never on screen, even for a split second.
+
 ## Features
 
 - **Reset & start fresh:** loads LeetCode's starter code for your current language. Your old code never appears on screen, and <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back.

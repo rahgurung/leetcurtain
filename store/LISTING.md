@@ -22,7 +22,9 @@ Hides your previously submitted code on LeetCode problems so you can practice re
 
 Solved it before? Prove you can still solve it.
 
-When you revisit a LeetCode problem, the editor is already full of your old accepted solution, so "practice" turns into rereading. LeetCurtain covers the code editor the moment the page loads and gives you two choices:
+When you revisit a LeetCode problem, the editor is already full of your old accepted solution, so "practice" turns into rereading. LeetCode's own reset button doesn't help: by the time you click it, you've already glimpsed your old solution, its length, its shape, maybe the key line. That's enough to spoil a recall attempt.
+
+LeetCurtain covers the code editor the moment the page loads and gives you two choices:
 
 • Reset & start fresh: loads LeetCode's starter code for your language, so you write the solution again from memory. Your old code never appears on screen (Cmd/Ctrl+Z brings it back).
 • Show my previous code: lifts the curtain when you want to compare.
