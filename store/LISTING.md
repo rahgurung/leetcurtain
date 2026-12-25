@@ -1,5 +1,10 @@
 # Chrome Web Store listing: LeetCurtain
 
+Live: https://chromewebstore.google.com/detail/leetcurtain/oceahneggcaoafdnekakacmoamhfikif
+
+**Homepage URL:** https://github.com/rahgurung/leetcurtain
+**Support URL:** https://github.com/rahgurung/leetcurtain/issues
+
 Copy-paste text for the Developer Dashboard.
 
 ## Store listing
@@ -49,8 +54,7 @@ Hide the user's previously written code on LeetCode problem pages so they can pr
 **Data usage:** Check none of the data types. LeetCurtain does not collect or transmit user data.
 Certify all three disclosures (no selling, no unrelated use, no creditworthiness use).
 
-**Privacy policy URL:** link to `PRIVACY.md` once the repo is public, e.g.
-`https://github.com/<user>/leetcurtain/blob/main/PRIVACY.md`
+**Privacy policy URL:** https://github.com/rahgurung/leetcurtain/blob/main/PRIVACY.md
 
 ## Distribution
 

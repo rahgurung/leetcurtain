@@ -1,41 +1,92 @@
-# LeetCurtain
+<p align="center">
+  <img src="icons/icon128.png" width="96" height="96" alt="LeetCurtain icon">
+</p>
 
-A Chrome extension that hides your previously submitted code on LeetCode, so you can practice recalling a solution from a blank editor instead of rereading the one you already wrote.
+<h1 align="center">LeetCurtain</h1>
 
-![LeetCurtain on a LeetCode problem](store/screenshot-1280x800.png)
+<p align="center">
+  <b>Hide your old LeetCode code. Recall the solution from memory.</b><br>
+  <a href="https://chromewebstore.google.com/detail/leetcurtain/oceahneggcaoafdnekakacmoamhfikif">Install from the Chrome Web Store</a>
+</p>
 
-## What it does
+<p align="center">
+  <img src="store/screenshot-1280x800.png" alt="LeetCurtain covering the code editor on a LeetCode problem" width="800">
+</p>
 
-On any `leetcode.com/problems/*` page, the code editor is covered by a curtain with two choices:
+---
 
-- **Reset & start fresh**: replaces the editor's contents with LeetCode's starter code for the current language. Your old code is never shown. Cmd/Ctrl+Z restores it.
-- **Show my previous code**: lifts the curtain for that problem in this tab.
+When you revisit a LeetCode problem, the editor is already filled with your last accepted solution, so practice turns into rereading. LeetCurtain covers the code editor as soon as the page loads, so you can find out what you actually remember.
 
-The curtain comes back for each new problem you open, and after a page reload.
+## Features
+
+- **Reset & start fresh:** loads LeetCode's starter code for your current language. Your old code never appears on screen, and <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Z</kbd> brings it back.
+- **Show my previous code:** lifts the curtain when you want to compare.
+- **No flash of old code:** the code is hidden with CSS from the moment the page starts loading, before the curtain is drawn.
+- **Per problem:** the curtain comes back for each new problem and after a reload.
+- **Private:** no account, no tracking, no servers, no storage. It runs only on LeetCode problem pages.
+
+It works well alongside spaced repetition: revisit problems on a schedule and solve them cold.
+
+## Install
+
+**From the Chrome Web Store:** [LeetCurtain](https://chromewebstore.google.com/detail/leetcurtain/oceahneggcaoafdnekakacmoamhfikif)
+
+**From source:**
+
+1. Clone this repo.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and pick the cloned folder.
+
+> Chrome may show an "Enhanced Safe Browsing" notice at install. Chrome shows this for extensions from newer developer accounts, and it clears on its own after a few months.
 
 ## How it works
 
-- `content.js` (isolated world) draws the curtain over the largest Monaco editor and hides its text with CSS from the moment the page starts loading, so your old code never flashes.
-- `main.js` (page world) handles **Reset**: it asks LeetCode's own GraphQL API for the problem's starter code and writes it into the page's Monaco editor.
-- If that fails, LeetCurtain clicks LeetCode's own ↺ reset button instead. The curtain only lifts once the code has actually changed, so a failed reset never reveals your old code.
+| File | World | Role |
+| --- | --- | --- |
+| `content.js` | isolated | Draws the curtain over the largest Monaco editor on the page and keeps it aligned. Handles the two buttons. |
+| `content.css` | isolated | Hides the editor's text while the curtain is up, and styles the curtain. |
+| `main.js` | page (`MAIN`) | Handles **Reset**: asks LeetCode's GraphQL API for the problem's `codeSnippets` and writes the matching one into the page's Monaco editor as a single undoable edit. |
 
-There is no background script, no popup, no storage, and no extension permissions beyond running on LeetCode problem pages.
+If the direct reset fails, `content.js` falls back to clicking LeetCode's own ↺ button in the editor toolbar. The curtain only lifts once the code has actually changed, so a failed reset never reveals your old solution.
 
-## Install (development)
+The two scripts talk via `window.postMessage`. `main.js` only accepts messages from its own window, so other frames can't trigger a reset.
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and pick this folder.
+### Permissions
 
-## Package for the Chrome Web Store
+None beyond running on these pages:
 
-```sh
-./package.sh   # writes dist/leetcurtain-<version>.zip
+```
+https://leetcode.com/problems/*
+https://leetcode.cn/problems/*
 ```
 
-Store listing copy, screenshots and privacy answers live in [`store/`](store/).
+The extension has no background worker, no popup and no `storage` permission. It makes one network request per reset, to the LeetCode site you're already on.
+
+## Development
+
+```sh
+./package.sh   # builds dist/leetcurtain-<version>.zip for the Chrome Web Store
+```
+
+- Bump `version` in `manifest.json` before packaging a release.
+- After editing, click reload on LeetCurtain in `chrome://extensions` and refresh the LeetCode tab.
+- Failures are logged to the page console with the prefix `[LeetCurtain]`.
+- Store listing copy and graphics live in [`store/`](store/).
+
+leetcode.cn is matched but has had little testing. Bug reports from there are especially welcome.
+
+## Contributing
+
+Issues and pull requests are welcome. LeetCode changes its UI from time to time. If the curtain is misplaced or Reset stops working, please [open an issue](https://github.com/rahgurung/leetcurtain/issues) with the problem URL and any `[LeetCurtain]` console messages.
 
 ## Privacy
 
 LeetCurtain collects nothing. See [PRIVACY.md](PRIVACY.md).
 
-LeetCurtain is not affiliated with or endorsed by LeetCode.
+## License
+
+[MIT](LICENSE)
+
+---
+
+<sub>LeetCurtain is an independent project and is not affiliated with or endorsed by LeetCode.</sub>

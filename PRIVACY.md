@@ -9,4 +9,4 @@ LeetCurtain does not collect, store, sell or transmit any personal data.
 - It has no servers, analytics, tracking or third-party services.
 - It keeps no data between visits: which problems you revealed in a tab is held in memory and forgotten when the page closes or reloads.
 
-Questions: open an issue on the project's GitHub repository.
+Questions: open an issue at https://github.com/rahgurung/leetcurtain/issues.
